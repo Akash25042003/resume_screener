@@ -1,0 +1,44 @@
+[
+  "javascript", "typescript", "python", "java", "c", "c++", "c#", "go", "rust", "php", "ruby",
+  "swift", "kotlin", "dart", "scala", "r", "matlab",
+
+  "html", "css", "sass", "scss", "less",
+
+  "react", "react.js", "reactjs", "redux", "next.js", "vite",
+  "angular", "vue", "svelte", "jquery",
+
+  "node", "node.js", "express", "nestjs", "fastify", "hapi",
+
+  "mongodb", "mongoose", "mysql", "postgresql", "sqlite",
+  "oracle", "redis", "cassandra", "firebase", "supabase", "prisma",
+
+  "bootstrap", "tailwind", "material ui", "chakra ui",
+
+  "aws", "aws lambda", "s3", "ec2", "cloudfront", "route53",
+  "gcp", "azure", "digitalocean", "heroku", "vercel", "netlify",
+
+  "docker", "kubernetes", "jenkins", "ansible", "terraform", "argo cd",
+
+  "git", "github", "gitlab", "bitbucket",
+
+  "rest api", "graphql", "grpc", "websocket",
+
+  "jwt", "oauth", "firebase auth",
+
+  "machine learning", "deep learning", "nlp", "computer vision",
+  "tensorflow", "pytorch", "scikit-learn", "keras", "pandas",
+  "numpy", "matplotlib", "seaborn", "huggingface",
+
+  "testing", "jest", "mocha", "chai", "cypress", "selenium",
+  "playwright", "unit testing", "integration testing",
+
+  "ci/cd", "linux", "bash", "shell scripting",
+
+  "mern", "mean", "full stack development",
+
+  "django", "flask", "fastapi", "spring boot", "laravel", "symfony",
+
+  "jwt auth", "api security", "web performance", "seo",
+
+  "devops", "cloud computing", "microservices", "system design"
+]
