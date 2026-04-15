@@ -13,10 +13,10 @@ const storage = multer.diskStorage({
 
 const fileFilter = (req, file, cb) => {
   const ext = path.extname(file.originalname).toLowerCase();
-  if (ext === ".pdf") {
+  if (ext === ".pdf" || ext === ".zip") {
     cb(null, true);
   } else {
-    cb(new Error("Only PDF files are allowed"), false);
+    cb(new Error("Only PDF and ZIP files are allowed"), false);
   }
 };
 const upload = multer({storage,fileFilter});

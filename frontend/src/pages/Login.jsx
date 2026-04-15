@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 
 export default function LoginPage() {
@@ -7,6 +8,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [showModal, setShowModal] = useState(false);
 const [resetEmail, setResetEmail] = useState("");
+const [resetLink, setResetLink] = useState("");
 
 
 const navigate = useNavigate();
@@ -30,17 +32,42 @@ const handleSubmit = async (e) => {
       return;
     }
 
-    // ✅ Save token
+    // ✅ Save token and user info
     localStorage.setItem("token", data.token);
+    localStorage.setItem("userName", data.user.name);
+    localStorage.setItem("userInitial", data.user.name.charAt(0).toUpperCase());
 
     // ✅ Navigate to home
-    navigate("/");
+    navigate("/dashboard");
 
   } catch (error) {
     console.error(error);
     alert("Something went wrong");
   }
 };
+const handleForgotPassword = async () => {
+  try {
+    const res = await axios.post(
+      "http://localhost:5000/api/auth/forgot-password",
+      { email: resetEmail }
+    );
+
+    // 🔥 Get reset link from backend
+    const link = res.data.resetLink;
+
+    // ✅ Show it (for now)
+    alert(`Reset link:\n${link}`);
+
+    // OR better → store in state
+    setResetLink(link);
+
+    setResetEmail("");
+
+  } catch (error) {
+    alert(error.response?.data?.message || "Something went wrong");
+  }
+};
+
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
@@ -143,14 +170,24 @@ const handleSubmit = async (e) => {
         </button>
 
         <button
-          onClick={() => {
-            console.log("Send reset to:", resetEmail);
-            setShowModal(false);
-          }}
+        onClick={handleForgotPassword}
           className="bg-black text-white px-4 py-2 rounded-lg"
         >
           Send Reset Link
-        </button>
+        </button> 
+        {resetLink && (
+  <div className="mt-4 p-3 bg-gray-100 rounded text-sm break-all">
+    <p className="font-semibold mb-1">Reset Link:</p>
+    <a
+      href={resetLink}
+      className="text-blue-600 underline"
+      target="_blank"
+      rel="noreferrer"
+    >
+      {resetLink}
+    </a>
+  </div>
+)}
       </div>
     </div>
   </div>

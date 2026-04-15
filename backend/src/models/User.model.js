@@ -18,7 +18,10 @@ const userSchema = new mongoose.Schema(
         role:{
             type:String,
             default:"admin"
-        }
+        },
+        resetToken: String,
+        
+        resetTokenExpiry: Date
         
     },
     {

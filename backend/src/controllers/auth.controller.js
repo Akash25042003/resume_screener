@@ -2,8 +2,6 @@ import User from "../models/User.model.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import crypto from "crypto";
-import nodemailer from "nodemailer";
-import bcrypt from "bcryptjs";
 
 export const loginUser = async (req, res) => {
   try {
@@ -48,42 +46,31 @@ export const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
 
+    // 🔍 Check user
     const user = await User.findOne({ email });
     if (!user) {
       return res.status(400).json({ message: "User not found" });
     }
 
-    // 🔐 Create token
+    // 🔐 Generate token
     const token = crypto.randomBytes(32).toString("hex");
 
     user.resetToken = token;
-    user.resetTokenExpiry = Date.now() + 10 * 60 * 1000; // 10 min
+    user.resetTokenExpiry = Date.now() + 10 * 60 * 1000; // 10 mins
     await user.save();
 
-    // 🔗 Reset link
-    const resetLink = `http://localhost:3000/reset-password/${token}`;
+    // 🔗 Create reset link
+    const resetLink = `http://localhost:5173/newpassword/${token}`;
 
-    // 📧 Send email
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
+    // 🚀 Send link in response (instead of email)
+    res.json({
+      message: "Reset link generated ✅",
+      resetLink,
     });
-
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
-      to: email,
-      subject: "Password Reset",
-      html: `<p>Click below to reset password:</p>
-             <a href="${resetLink}">${resetLink}</a>`,
-    });
-
-    res.json({ message: "Reset link sent to email ✅" });
 
   } catch (error) {
-    res.status(500).json({ message: "Error sending email" });
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -113,6 +100,54 @@ export const resetPassword = async (req, res) => {
     res.json({ message: "Password reset successful ✅" });
 
   } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+export const getProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id).select("-password -resetToken -resetTokenExpiry");
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    res.json(user);
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+export const updateProfile = async (req, res) => {
+  try {
+    const { name, email } = req.body;
+    const user = await User.findById(req.user.id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    
+    if (email && email !== user.email) {
+      const existingUser = await User.findOne({ email });
+      if (existingUser) {
+        return res.status(400).json({ message: "Email already in use" });
+      }
+      user.email = email;
+    }
+    
+    if (name) user.name = name;
+    
+    await user.save();
+    
+    res.json({
+      message: "Profile updated successfully",
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role
+      }
+    });
+
+  } catch (error) {
+    console.error("Profile update error:", error);
     res.status(500).json({ message: "Server error" });
   }
 };

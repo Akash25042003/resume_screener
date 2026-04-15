@@ -5,7 +5,7 @@ export default function JobCard({ job }) {
   const navigate = useNavigate();
 
   const handleClick = () => {
-    navigate(`/job/${job.id}`);
+    navigate(`/job/${job._id}`);
   };
 
   return (

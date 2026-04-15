@@ -1,4 +1,5 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 export default function CreateJobModal({ isOpen, onClose, onSave }) {
 
@@ -9,7 +10,7 @@ export default function CreateJobModal({ isOpen, onClose, onSave }) {
 
   const handleSave = () => {
     if (!jobName || !jd) {
-      alert("Please fill all fields");
+      toast.error("Please fill all fields");
       return;
     }
 

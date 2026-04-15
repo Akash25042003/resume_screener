@@ -8,7 +8,7 @@ export default function Navbar({ toggleSidebar }) {
 
   const handleLogout = () => {
     localStorage.removeItem("token");
-    navigate("/login");
+    navigate("/");
   };
   return (
     <div className="h-16 bg-white border-b flex items-center justify-between px-6">
@@ -49,9 +49,13 @@ export default function Navbar({ toggleSidebar }) {
           </span>
         </div>
 
-        <div className="w-8 h-8 bg-purple-500 text-white flex items-center justify-center rounded-full">
-          HR
-        </div>
+        {token && (
+          <Link to="/profile">
+            <div className="w-10 h-10 bg-purple-500 text-white flex items-center justify-center rounded-full font-bold shadow hover:bg-purple-600 transition">
+              {localStorage.getItem("userInitial") || "U"}
+            </div>
+          </Link>
+        )}
 
       </div>
 

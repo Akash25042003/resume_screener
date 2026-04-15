@@ -6,7 +6,7 @@ export const extractResumeText = async (fileName) => {
     try {
         // Your actual correct uploads folder
         const absolutePath = path.join(
-            "C:/Users/akash/Desktop/ai-resume-screener/backend/",
+            "D:/ai-resume-screener/backend/",
             fileName
         );
 
@@ -30,7 +30,7 @@ export const extractResumeText = async (fileName) => {
 export const matchResumeWithJD = async (resumeText, jdText) => {
     try {
 
-        const response = await axios.post("http://127.0.0.1:8000/api/score_full", {
+        const response = await axios.post("http://127.0.0.1:8000/api/match", {
             resume_text: resumeText,
             jd_text: jdText,
             skill_threshold: 0.65,

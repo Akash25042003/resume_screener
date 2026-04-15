@@ -24,7 +24,7 @@ def match_resume_jd(body: MatchRequest):
     # 1) Extract skills (AI-based extractor)
     resume_res = extract_skills_from_text(body.resume_text, threshold=body.skill_threshold)
     jd_res = extract_skills_from_text(body.jd_text, threshold=body.skill_threshold)
-    cantidate_info = extract_candidate_info(body.resume_text)
+    candidate_info = extract_candidate_info(body.resume_text)
 
     resume_skills = set([s.lower() for s in resume_res.get("skills", [])])
     jd_skills = set([s.lower() for s in jd_res.get("skills", [])])
@@ -64,5 +64,5 @@ def match_resume_jd(body: MatchRequest):
         "final_score": final_score,
         "expanded_resume": resume_res.get("expanded_from", {}),
         "expanded_jd": jd_res.get("expanded_from", {}),
-        "cantidate_info":cantidate_info
+        "candidate_info": candidate_info
     }
